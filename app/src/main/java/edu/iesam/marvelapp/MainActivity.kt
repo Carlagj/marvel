@@ -12,6 +12,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import edu.iesam.marvelapp.core.cache.AppCacheTTL
+import edu.iesam.marvelapp.core.domain.ErrorApp
 import edu.iesam.marvelapp.core.serialization.GsonJsonSerializer
 import edu.iesam.marvelapp.core.serialization.KotlinJsonSerializer
 import edu.iesam.marvelapp.core.time.LocalAppTime
@@ -59,6 +60,8 @@ class MainActivity : AppCompatActivity() {
         viewModel.loadSuperHeroes()
 
 
+
+
     }
 
 
@@ -81,7 +84,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun bind (uiState: SuperHeroListViewModel.UiState){
         renderLoading(uiState.isLoading)
-        renderError(uiState.hasError)
+        renderError(uiState.error)
         uiState.superHeroes?.let { superHeroes ->
             if (superHeroes.isEmpty()){
                 renderEmptySuperHeroList()
@@ -106,7 +109,16 @@ class MainActivity : AppCompatActivity() {
      }*/
 
     private fun renderLoading(isLoading: Boolean){}
-    private fun renderError(hasError: Boolean){}
+    private fun renderError(errorApp: ErrorApp?){
+        errorApp?.let {
+            when (it) {
+                ErrorApp.Internet -> TODO()
+                ErrorApp.LocalData -> TODO()
+                ErrorApp.RemoteData -> TODO()
+                ErrorApp.Unknown -> TODO()
+            }
+        }
+    }
     fun renderEmptySuperHeroList() {}
     private fun renderSuperHeroList(superHero : List <SuperHero>){
 

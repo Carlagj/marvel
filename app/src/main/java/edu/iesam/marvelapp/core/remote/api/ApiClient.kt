@@ -1,7 +1,10 @@
 package edu.iesam.marvelapp.core.remote.api
 
+import edu.iesam.marvelapp.core.domain.ErrorApp
+import java.io.IOException
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
+import kotlin.coroutines.cancellation.CancellationException
 
 object ApiClient {
 
@@ -16,6 +19,15 @@ object ApiClient {
 
         fun <T> create(service: Class<T>): T = retrofit.create(service)
 
-        //suspend fun <T> safeApiCall(apiCall: suspend () -> T): Result<T> = {}
-
+        suspend fun <T> safeApiCall(apiCall: suspend () -> T): Result<T> =
+        try{
+            Result.success(apiCall())
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: IOException) {
+            Result.failure(ErrorApp.Internet)
+        } catch (e: Exception) {
+            Result.failure(ErrorApp.Unknown)
+        }
 }
+
